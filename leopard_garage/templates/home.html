@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-center mb-4">Featured Bikes</h2>
+
+<div class="row">
+  {% for bike in bikes %}
+  <div class="col-md-3">
+    <div class="card mb-4">
+      <img src="{{ bike.image }}" class="card-img-top">
+      <div class="card-body text-center">
+        <h5>{{ bike.name }}</h5>
+        <p>{{ bike.company }}</p>
+        <p>₹{{ bike.price }}</p>
+        <a href="/add-to-cart/{{ bike.id }}/" class="btn btn-dark">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

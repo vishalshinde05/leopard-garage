@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Your Cart</h2>
+
+<ul class="list-group">
+{% for item in items %}
+  <li class="list-group-item">
+    {{ item.bike.name }} - ₹{{ item.bike.price }}
+  </li>
+{% endfor %}
+</ul>
+
+{% endblock %}
